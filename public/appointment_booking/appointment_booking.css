@@ -101,161 +101,238 @@ table, td, th, input, button, select {
   font-size: inherit;
 }
 
+/* css */
 
-/* ====== Step 5: Confirmation Section ====== */
-/* STEP 5 - Confirmation Layout */
-/* STEP 5 - Confirmation Section */
+/* ======================================= */
+/* STEP 5: CONFIRMATION FORM STYLES */
+/* ======================================= */
+
+/* General Container Styling */
 .form-step {
-  font-family: "Segoe UI", Arial, sans-serif;
-  color: #111;
-  background-color: #fff;
-  padding: 40px;
-  max-width: 900px;
-  margin: 0 auto;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 20px 0;
 }
 
-/* Title and intro text */
+/* Step Title and Description */
 .form-step h5 {
-  font-weight: 600;
-  font-size: 18px;
-  margin-bottom: 10px;
-  text-align: center;
-  color: #222;
+    /* Step number (e.g., 'Step 5: Confirmation') */
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
 }
 
 .form-step p {
-  font-size: 14px;
-  color: #555;
-  text-align: center;
-  margin-bottom: 25px;
+    /* 'Review your information and click submit.' */
+    color: #6c757d;
+    margin-bottom: 20px;
 }
 
-/* Section titles */
+/* Section Titles (Basic Information, Contact Information, etc.) */
 .form-step strong {
-  display: block;
-  font-weight: 600;
-  font-size: 15px;
-  margin: 30px 0 15px;
-  border-bottom: 1px solid #ccc;
-  padding-bottom: 5px;
-  color: #222;
+    font-size: large;
+    color: #006aff; /* Use the primary blue color from your app */
+    display: block; /* Ensures it takes a full line */
+    margin-top: 20px;
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #e9ecef; /* Light gray line separator */
 }
 
-/* Two-column layout */
-.info-section {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 40px;
+/* Display Labels (Firstname, Gender, etc.) */
+.form-step .col-form-label {
+    font-weight: 500;
+    color: #495057;
+    /* This centers the label text to the right for a clean alignment */
+    text-align: right !important; 
+    padding-right: 15px; /* Adds space between label and value */
 }
 
-.info-section .col {
-  flex: 1 1 45%;
-  min-width: 300px;
+/* Displayed Values (Miguel, Male, etc.) */
+.form-control-plaintext {
+    /* Overrides default Bootstrap plaintext styling for better text display */
+    display: block;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    margin-bottom: 0;
+    line-height: 1.5;
+    color: #212529; /* Darker text color for values */
+    font-weight: 600; /* Makes the values stand out a little */
+    /* Ensure no background or border */
+    background-color: transparent;
+    border: none;
 }
 
-/* Each label + data pair */
-.info-pair {
-  display: flex;
-  align-items: center;
-  margin-bottom: 12px;
+/* Special styling for Date/Time/Consultation to align with the section title */
+/* These are the labels outside of the row/col structure at the top */
+#labelConsultationType,
+#labelselectedDateDisplay,
+#labelselectedTimeDisplay {
+    display: inline-block; /* Makes it flow right after the bold label */
+    font-weight: 600;
+    color: #212529;
+    margin-left: 5px;
 }
 
-.info-pair label {
-  flex: 0 0 140px;
-  font-weight: 500;
-  color: #333;
-  font-size: 14px;
-  text-align: right;
-  margin-right: 10px;
-}
-
-/* Data box style — looks like a disabled text field */
-.info-pair span {
-  flex: 1;
-  font-size: 14px;
-  color: #222;
-  background: #fefefe;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  padding: 8px 10px;
-  display: inline-block;
-  min-height: 34px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-
-/* Buttons at bottom */
+/* Button Styling (Matching your Appointment Booking UI) */
 .lastnext {
-  margin-top: 35px;
-  display: flex;
-  justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
 }
 
-.lastnext .btn {
-  font-size: 14px;
-  font-weight: 500;
-  border-radius: 4px;
-  padding: 8px 18px;
+.lastnext .btn-secondary {
+    /* Previous button style */
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: #fff;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 0.25rem;
 }
 
-.btn-secondary {
-  background: #e0e0e0;
-  color: #000;
-  border: 1px solid #ccc;
+.lastnext .btn-success {
+    /* Create Booking button style - Using a distinct blue/green for action */
+    /* Based on the overall app theme, I'm using a vibrant blue/green color */
+    background-color: #28a745; /* Green is standard for 'success' */
+    border-color: #28a745;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 0.25rem;
 }
 
-.btn-secondary:hover {
-  background: #d5d5d5;
+/* Hover effects for buttons */
+.lastnext .btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+.lastnext .btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
 }
 
-.btn-success {
-  background: #4caf50;
-  border: 1px solid #3e8e41;
-  color: #fff;
+/* --- 1. Container for Centering on the Page --- */
+.consultation-details-wrapper {
+    /* Set a maximum width for the block so it doesn't span the whole page */
+    max-width: 400px;
+    /* Use margins to center the block horizontally */
+    margin-left: auto;
+    margin-right: auto;
+    /* Add some top/bottom margin for spacing */
+    margin-top: 20px;
+    margin-bottom: 20px;
+    /* Optional: Add a border or background to see the centered block */
+    /* border: 1px solid #ccc; */
+    /* padding: 15px; */
 }
 
-.btn-success:hover {
-  background: #43a047;
-}
-
-/* Subtle divider between sections */
-.divider {
-  border-top: 1px dashed #ccc;
-  margin: 25px 0;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .info-section {
+/* --- 2. Styling the Internal Content (Consultation Type, Date, Time) --- */
+.consultation-section {
+    /* Ensures labels and values align vertically within the wrapper */
+    display: flex;
     flex-direction: column;
-  }
+    gap: 5px; /* Spacing between the Date and Time lines */
+}
 
-  .info-pair {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+/* Consultation Type Header */
+.consultation-type-value {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
 
-  .info-pair label {
-    text-align: left;
-    flex: 0 0 100%;
-    margin-bottom: 4px;
-  }
+/* Container for Date and Time lines */
+.detail-line {
+    display: flex; /* Aligns label and value horizontally */
+}
 
-  .info-pair span {
+/* Labels (Date:, Time:) */
+.label {
+    font-weight: normal;
+    color: #666;
+    /* Fixed width to align values */
+    width: 80px;
+    flex-shrink: 0;
+}
+
+/* Values (10-10-2025, 9:00 AM - 10:00 AM) */
+.value {
+    font-weight: 500;
+    color: #333;
+    flex-grow: 1;
+}
+/* --- 1. Centering Wrapper --- */
+/* This container centers the entire block (Consultation Type, Date, Time) on the page */
+
+
+/* Consultation Type Label (The text "Consultation Type:") needs its own line for the look in the image */
+.appointment-detail:first-child .appointment-label {
+    /* Override for the first label to make it a block element, similar to the image's structure */
+    display: block;
+    width: 100%; /* Take full width */
+    margin-bottom: 2px;
+}
+
+/* Labels (Date:, Time:, and the initial Consultation Type: label) */
+/* --- 1. Centering Wrapper --- */
+/* This container centers the entire content block (labels and values) horizontally on the page */
+.appointment-details-wrapper {
+    /* Sets a reasonable maximum width for the content block */
+    max-width: 450px; 
+    /* Centers the block on the screen */
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* --- 2. Styling the Labels (Headers) --- */
+
+/* Container for each section (Type, Date, Time). */
+.appointment-detail {
+    /* Ensures this container takes full width of the wrapper */
     width: 100%;
-  }
+    margin-bottom: 10px; /* Space between the Date/Time sections */
+}
 
-  .lastnext {
-    flex-direction: column;
-    gap: 10px;
-  }
+/* Labels ("Consultation Type:", "Date:", "Time:") - These are the larger, blue elements */
+.appointment-label {
+    /* Styles to match the blue, bold headers in your image */
+    font-size: large; 
+    font-weight: bold; 
+    color: #007bff; /* Blue color matching the image */
+    margin-top: 15px; 
+    margin-bottom: 3px; 
+    
+    /* Center the label text */
+    text-align: center; 
 }
 
 
-/* bermejo */
- .invalid-input {
+/* --- 3. Styling the Values (Answers) --- */
+
+/* Values (where data will be injected) - These are the smaller, dark gray elements */
+.appointment-value {
+    /* Styles for the actual data (smaller and regular weight) */
+    font-size: medium; 
+    font-weight: normal; 
+    color: #333; /* Dark gray for text */
+    
+    /* Center the value text */
+    text-align: center;
+    width: 100%;
+    padding: 2px 0; 
+}
+
+
+/* Specific styling for the Consultation Type value (often slightly bolder) */
+.bookConsultationType {
+    font-weight: 500; /* Semi-bold look for the main type value */
+}
+
+
+/* //bermejo */
+/* .invalid-input {
     border: 2px solid #dc3545 !important;
   }
 
@@ -274,4 +351,4 @@ table, td, th, input, button, select {
 
   .input-wrapper {
     position: relative;
-  }
+  } */

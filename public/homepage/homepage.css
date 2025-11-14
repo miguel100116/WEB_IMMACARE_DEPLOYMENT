@@ -148,11 +148,9 @@
 }
 
 .title {
-  font-size: 56px;
+  font-size: 24px;
   font-weight: bold;
   margin-bottom: 40px;
-  text-align: center;
-  color: #001c5c;
 }
 
 .cards_wrapper {
@@ -175,6 +173,7 @@
   width: 220px;
   padding: 20px;
   animation: slideUpFade 0.6s ease forwards;
+ 
 }
 
 .card_icon {
@@ -259,6 +258,42 @@
 .cards_wrapper .card:nth-child(7) {
   animation-delay: 0.7s;
 }
+.cards_wrapper .card:nth-child(8) {
+  animation-delay: 0.7s;
+}
+.cards_wrapper .card:nth-child(9) {
+  animation-delay: 0.7s;
+}
+.cards_wrapper .card:nth-child(10) {
+  animation-delay: 0.7s;
+}
+.cards_wrapper .card:nth-child(11) {
+  animation-delay: 0.7s;
+}
+.cards_wrapper .card:nth-child(12) {
+  animation-delay: 0.7s;
+}
+.cards_wrapper .card:nth-child(13) {
+  animation-delay: 0.7s;
+}
+.cards_wrapper .card:nth-child(14) {
+  animation-delay: 0.7s;
+}
+.cards_wrapper .card:nth-child(15) {
+  animation-delay: 0.7s;
+}
+.cards_wrapper .card:nth-child(16) {
+  animation-delay: 0.7s;
+}
+.cards_wrapper .card:nth-child(17) {
+  animation-delay: 0.7s;
+}
+.cards_wrapper .card:nth-child(18) {
+  animation-delay: 0.7s;
+}.cards_wrapper .card:nth-child(19) {
+  animation-delay: 0.7s;
+}
+
 .cards_wrapper .card:nth-child(😎) {
   animation-delay: 0.8s;
 }
@@ -319,6 +354,10 @@
   /* max-width: 900px; */
   margin: 60px auto; /* <-- Centers it and adds top/bottom space */
   transition: all 0.4s ease-in-out;
+}
+
+.help-text p {
+  color: white;
 }
 
 .help-section:hover {
@@ -383,12 +422,11 @@
 }
 
 .header_offer {
-  font-size: 45px;
+  font-size: 24px;
   font-weight: 700;
   color: #eeecde;
   margin-bottom: 30px;
   text-transform: uppercase;
-    text-align: center; 
 }
 
 .offers-section {
@@ -424,7 +462,7 @@
 }
 
 .cta-button {
-  background-color: #c1ccc9;
+  background-color: #002d82;
   color: white;
   padding: 12px 28px;
   font-size: 16px;
@@ -616,4 +654,127 @@ input,
 button,
 select {
   font-size: inherit;
+}
+
+.help-button-link {
+  display: inline-block;
+  background-color: #002d7a; /* same deep blue color */
+  color: white;
+  padding: 10px 25px;
+  border: 1px solid white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.help-button-link:hover {
+  background-color: #0040aa;
+  transform: scale(1.05);
+}
+
+
+.title {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-top: 30px;
+  color: #333;
+}
+
+/* Carousel container */
+.carousel-container {
+  position: relative;
+  width: 90%;
+  margin: 40px auto;
+  overflow: hidden;
+}
+
+/* Slider holding cards */
+.cards-slider {
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.cards-slider::-webkit-scrollbar {
+  display: none;
+}
+
+/* Each card */
+.card-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card {
+  width: 250px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  height: 150px;
+  object-fit: cover;
+}
+.card h3 {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  color: #333;
+}
+.card button {
+  margin-top: 8px;
+  background: #0040aa;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.card button:hover {
+  background: #0056b3;
+}
+
+/* Arrows */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #0040aa;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 3px 15px;
+  border-radius: 50%;
+  z-index: 5;
+  transition: 0.3s;
+}
+.carousel-btn:hover {
+  background: #0056b3;
+}
+.left-btn {
+  left: 0px;
+}
+.right-btn {
+  right: 0px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    width: 200px;
+  }
 }

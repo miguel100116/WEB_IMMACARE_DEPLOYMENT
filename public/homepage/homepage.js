@@ -31,12 +31,15 @@ fetch('http://localhost:3000/homepage', {
       });
     });
   });
+  
 
- document.addEventListener("DOMContentLoaded", function() {
-    const schedBtn = document.getElementById("sched-app");
-    schedBtn.addEventListener("click", function() {
-      const targetPage = this.getAttribute("data-nav");
-      console.log("Navigating to:", targetPage); // Debug line
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll('.help-button').forEach(button => {
+    button.addEventListener('click', () => {
+      const targetPage = button.getAttribute('data-nav');
       window.location.href = targetPage;
     });
   });
+});
+
+

@@ -15,8 +15,6 @@
       rel="stylesheet"
       href="/datatables.net-dt/css/dataTables.dataTables.css"
     />
-    <link rel="stylesheet" href="appointment_booking.css">
-
     <script src="/datatables.net/js/dataTables.js"></script>
     <script src="/datatables.net/js/dataTables.min.js"></script>
     <script src="appointment_booking.js"></script>
@@ -56,7 +54,7 @@
       </div>
 
       <!-- Step 1 -->
-      <div class="form-step active"  >
+       <div class="form-step active"  >
         <h5>Step 1: Basic Information</h5>
         <input
           type="hidden"
@@ -91,7 +89,7 @@
               type="text"
               class="form-control"
               id="middlename"
-              name="middlename"
+              name="middlename" 
             />
           </div>
         </div>
@@ -251,17 +249,19 @@
         </div>
         <div class="row mb-3 align-items-center" class="input-wrapper">
           <!-- Left side -->
-          <label for="mobileNum3" class="col-sm-3 col-form-label text-end">
-            Mobile Number:
-          </label>
-          <div class="col-sm-6">
-            <input
-              type="number"
-              class="form-control"
-              id="mobileNum3"
-              name="mobileNum3"
-            />
-          </div>
+         <label for="mobileNum3" class="col-sm-3 col-form-label text-end">
+  Mobile Number:
+</label>
+<div class="col-sm-6">
+  <input
+    type="text"
+    class="form-control"
+    id="mobileNum3"
+    name="mobileNum3"
+    maxlength="11"
+  />
+</div>
+
         </div>
         <div class="d-flex justify-content-between">
           <button class="btn btn-secondary" onclick="prevStep()">
@@ -290,6 +290,7 @@
               <option value="AB-">AB-</option>
               <option value="O+">O+</option>
               <option value="O-">O-</option>
+               <option value="O-">Unknown</option>
             </select>
           </div>
         </div>
@@ -356,6 +357,13 @@
             />
           </div>
         </div>
+        
+        <!-- Note about N/A -->
+        <div class="alert alert-info mx-3 mb-3">
+          <i class="bi bi-info-circle-fill me-2"></i>
+          Please enter "N/A" if you have no allergies, medications, medical conditions, or chronic illnesses to report.
+        </div>
+
         <div class="d-flex justify-content-between">
           <button class="btn btn-secondary" onclick="prevStep()">
             Previous
@@ -661,130 +669,4 @@
       </div>
     </div>
   </body>
-  <!-- <script>
-  // Helper function for SweetAlert warning
-  function showWarning(message) {
-    Swal.fire({
-      icon: "warning",
-      title: "Invalid Input",
-      text: message,
-      timer: 1500,
-      showConfirmButton: false,
-    });
-  }
-
-  // Allow only letters (A-Z, a-z, spaces)
-  const nameFields = ["firstname", "middlename", "lastname", "name"];
-  nameFields.forEach((id) => {
-    document.getElementById(id).addEventListener("input", function (e) {
-      const regex = /^[A-Za-z\s]*$/;
-      if (!regex.test(e.target.value)) {
-        e.target.value = e.target.value.replace(/[^A-Za-z\s]/g, "");
-        showWarning("Numbers and special characters are not allowed in names.");
-      }
-    });
-  });
-
-  // Allow only digits (0-9), max 11 digits (for PH numbers)
-  const mobileFields = ["mobileNum2", "mobileNum3"];
-  mobileFields.forEach((id) => {
-    document.getElementById(id).addEventListener("input", function (e) {
-      e.target.value = e.target.value.replace(/[^0-9]/g, "");
-      if (e.target.value.length > 11) {
-        e.target.value = e.target.value.slice(0, 11);
-        showWarning("Mobile number cannot exceed 11 digits.");
-      }
-    });
-  });
-
-  // Email validation in real time
-  document.getElementById("email").addEventListener("input", function (e) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (e.target.value && !emailRegex.test(e.target.value)) {
-      e.target.classList.add("is-invalid");
-    } else {
-      e.target.classList.remove("is-invalid");
-    }
-  });
-
-  // Birthdate validation (no future date)
-  document.getElementById("birthdate").addEventListener("change", function (e) {
-    const selected = new Date(e.target.value);
-    const today = new Date();
-    if (selected > today) {
-      showWarning("Birthdate cannot be a future date.");
-      e.target.value = "";
-    }
-  });
-
-  // Dropdowns (Gender & Civil Status) validation on change
-  const dropdowns = ["gender", "civilStatus"];
-  dropdowns.forEach((id) => {
-    document.getElementById(id).addEventListener("change", function (e) {
-      if (e.target.value === "") {
-        showWarning("Please select a valid option.");
-      }
-    });
-  });
-  // Function for warning popup
-  function showInvalidWarning() {
-    Swal.fire({
-      icon: "warning",
-      title: "Invalid Input",
-      text: "Numbers are not allowed in this field.",
-      timer: 1500,
-      showConfirmButton: false,
-    });
-  }
-
-  // Apply validation to Step 4 fields
-  // Function to show SweetAlert warning when numbers are entered
-  function showInvalidWarning() {
-    Swal.fire({
-      icon: "warning",
-      title: "Invalid Input",
-      text: "Numbers are not allowed in this field.",
-      timer: 1500,
-      showConfirmButton: false,
-    });
-  }
-
-  // List of field IDs from your Step 4
-  const medicalFields = [
-    "alergies",
-    "currentMedication",
-    "pastMedicalConditions",
-    "chronicIllnes"
-  ];
-
-
-  //step 4 validations
-  // Apply validation to each medical input field
-  medicalFields.forEach((id) => {
-    const input = document.getElementById(id);
-    if (input) {
-      // Block typing numbers
-      input.addEventListener("input", function (e) {
-        const originalValue = e.target.value;
-        const filteredValue = originalValue.replace(/[^A-Za-z,\s]/g, ""); // allow only letters, commas, spaces
-        if (originalValue !== filteredValue) {
-          e.target.value = filteredValue;
-          showInvalidWarning();
-        }
-      });
-
-      // Block number pasting
-      input.addEventListener("paste", function (e) {
-        const pasted = (e.clipboardData || window.clipboardData).getData("text");
-        if (/\d/.test(pasted)) {
-          e.preventDefault();
-          showInvalidWarning();
-        }
-      });
-    }
-  });
-  
-</script> -->
-<script src="appointment_booking.js"></script>
-
 </html>

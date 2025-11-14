@@ -40,8 +40,8 @@
             <span id="patientTodayCount">Loading...</span>
             <i class="bi bi-file-earmark-person opacity-50"></i>
           </div>
-          <div class="card-footer text-end footer-clickable card1footer">
-            <!-- More Info <i class="bi bi-arrow-right-circle"></i> -->
+          <div class="card-footer text-end footer-clickable card1footer" onclick="PatientToday()">
+            More Info <i class="bi bi-arrow-right-circle"></i>
           </div>
         </div>
       </div>
@@ -54,8 +54,9 @@
             <span id="appointmentCount">Loading..</span>
             <i class="bi bi-journal-check opacity-50"></i>
           </div>
-          <div class="card-footer text-end footer-clickable card2footer">
-            <!-- More Info <i class="bi bi-arrow-right-circle"></i> -->
+          
+          <div class="card-footer text-end footer-clickable card2footer" onclick="Bookings()">
+            More Info <i class="bi bi-arrow-right-circle"></i>
           </div>
         </div>
       </div>
@@ -68,8 +69,8 @@
             <span id="inventoryCount">0</span>
             <i class="bi bi-box-seam opacity-50"></i>
           </div>
-          <div class="card-footer text-end footer-clickable card3footer">
-            <!-- More Info <i class="bi bi-arrow-right-circle"></i> -->
+          <div class="card-footer text-end footer-clickable card3footer" onclick="getInventory()">
+            More Info <i class="bi bi-arrow-right-circle"></i>
           </div>
         </div>
       </div>
@@ -82,8 +83,8 @@
             <span id="patientCount">Loading...</span>
             <i class="bi bi-people-fill opacity-50"></i>
           </div>
-          <div class="card-footer text-end footer-clickable card4footer">
-            <!-- More Info <i class="bi bi-arrow-right-circle"></i> -->
+          <div class="card-footer text-end footer-clickable card4footer" onclick="getAllPatients()">
+            More Info <i class="bi bi-arrow-right-circle"></i>
           </div>
         </div>
       </div>
@@ -92,21 +93,10 @@
 
     <!-- <canvas id="myChart" width="200" height="100"></canvas> -->
 
-    <!-- <table
+    <table
       id="dashboardTable"
       class="table table-light table-striped table-bordered table-hover"
     >
-      <thead>
-        <tr>
-          <th class="hide-col">UserID</th>
-          <th>Action</th>
-          <th>Patient Name</th>
-          <th>Gender</th>
-          <th>Age</th>
-          <th>Contact Number</th>
-          <th>Email Address</th>
-        </tr>
-      </thead>
-    </table> -->
+    </table> 
   </body>
 </html>
